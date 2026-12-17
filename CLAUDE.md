@@ -40,7 +40,7 @@ src/
   lib/auth.jsx        AuthProvider + useAuth(): session, profile, isManager, signOut
   lib/constants.js    AI_TOOLS, STATUSES, STATUS_STYLES, GITHUB_URL, DEMO_MANAGER
   lib/ui.js           shared Tailwind class strings (inputClass, buttonClass…) and formatHours
-  components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge
+  components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge, ReviewCard
   pages/              one file per route (see Routes)
 public/_redirects     SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numbered in order
@@ -54,7 +54,7 @@ supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numb
 | `/login`, `/signup` | Login, Signup | everyone |
 | `/` | MyUseCases: own use cases, newest first | logged in |
 | `/use-cases/new`, `/use-cases/:id/edit` | UseCaseForm (create + edit) | logged in, own rows only |
-| `/review` | Review | manager (planned) |
+| `/review` | Review: all use cases, filters in the URL, status + comment per card (ReviewCard) | manager |
 | `/dashboard` | Dashboard | manager (planned) |
 
 Wrap logged-in routes in `<ProtectedRoute />`, manager routes in `<ProtectedRoute managerOnly />`.
