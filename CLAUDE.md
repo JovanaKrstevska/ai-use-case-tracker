@@ -39,8 +39,9 @@ src/
   lib/supabase.js     the single Supabase client: import it from here, never create another
   lib/auth.jsx        AuthProvider + useAuth(): session, profile, isManager, signOut
   lib/constants.js    AI_TOOLS, STATUSES, STATUS_STYLES, GITHUB_URL, DEMO_MANAGER
+  lib/dashboard.js    pure stat functions for the dashboard (no Supabase, no React)
   lib/ui.js           shared Tailwind class strings (inputClass, buttonClass…) and formatHours
-  components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge, ReviewCard
+  components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge, ReviewCard, StatCard, StatTable
   pages/              one file per route (see Routes)
 public/_redirects     SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numbered in order
@@ -55,7 +56,7 @@ supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numb
 | `/` | MyUseCases: own use cases, newest first | logged in |
 | `/use-cases/new`, `/use-cases/:id/edit` | UseCaseForm (create + edit) | logged in, own rows only |
 | `/review` | Review: all use cases, filters in the URL, status + comment per card (ReviewCard) | manager |
-| `/dashboard` | Dashboard | manager (planned) |
+| `/dashboard` | Dashboard: StatCard / StatTable fed by pure functions in `lib/dashboard.js` | manager |
 
 Wrap logged-in routes in `<ProtectedRoute />`, manager routes in `<ProtectedRoute managerOnly />`.
 
@@ -72,6 +73,16 @@ Roles: every sign-up is an `employee`. `manager` is set by hand in the Supabase 
 Migrations are run by hand: paste the file into the Supabase SQL editor (role: postgres) and click Run. This project does **not** auto-grant new tables to the API roles, so every new table needs explicit `grant` statements (see `0002_grants.sql`), or the app gets "permission denied".
 
 Queries: pages that show "my" data must filter `.eq('user_id', user.id)` explicitly, because RLS lets managers read every row. Join names with PostgREST embeds, e.g. `select('*, departments(name), profiles(full_name)')`.
+
+## Dashboard metrics
+
+To add or change one, use the `new-dashboard-card` skill (`.claude/skills/new-dashboard-card/SKILL.md`).
+
+- **Hours saved per week** (`totalInUseHours`): sum of `hours_saved_per_week` over use cases with status `In use`.
+- **Use cases in use** (`inUseCount`) and **Total use cases**: row counts (In use / all).
+- **Use cases per status** (`countByStatus`): count of all use cases per status, fixed order, zeros included.
+- **Hours saved per week by department** (`hoursByDepartment`): In use count and hours per department, every department listed, most hours first.
+- **Most used AI tools** (`toolUsage`): count of use cases per tool over all statuses, most used first, plus In use hours per tool.
 
 ## Rules for Claude Code
 

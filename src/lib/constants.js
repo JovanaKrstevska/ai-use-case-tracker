@@ -18,3 +18,6 @@ export const STATUS_STYLES = {
   'In use': 'bg-green-100 text-green-800',
   Rejected: 'bg-red-100 text-red-700',
 }
+
+// The status that counts as "hours actually saved" on the dashboard.
+export const IN_USE = 'In use'
