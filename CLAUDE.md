@@ -16,6 +16,7 @@ npm run dev        # local dev server at http://localhost:5173
 npm run build      # production build into dist/ (must pass before every PR)
 npm run preview    # serve the production build locally
 npm run lint       # oxlint
+npm run seed       # add sample data through the API (needs .env + demo manager); safe to re-run
 ```
 
 Node is installed through nvm. If `node` is not found, run `source ~/.nvm/nvm.sh` first.
@@ -44,7 +45,8 @@ src/
   components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge, ReviewCard, StatCard, StatTable
   pages/              one file per route (see Routes)
 public/_redirects     SPA fallback for Netlify: /* /index.html 200
-supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numbered in order
+scripts/              node scripts (seed-sample-data.mjs: sample employees + 14 use cases via the API)
+supabase/migrations/  SQL for schema, triggers, RLS policies and grants, numbered in order
 .claude/skills/       custom Claude Code skills for this project
 ```
 
