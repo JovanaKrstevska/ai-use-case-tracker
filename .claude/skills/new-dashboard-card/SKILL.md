@@ -13,7 +13,8 @@ so step 4 (verify) is not optional.
 ## How the dashboard gets its data
 
 - `Dashboard.jsx` runs **one** Supabase query for all use cases, plus the departments list:
-  `select('id, status, ai_tool, hours_saved_per_week, department_id, departments(name)')`.
+  `select('id, status, ai_tool, hours_saved_per_week, department_id')`, and departments
+  with `select('id, name')`. Department names are joined in the stat function via `department_id`.
 - RLS returns every row to a manager, so no extra filter is needed. Do **not** add new queries per card.
   If the new metric needs a column that is not selected yet, add it to that one `select`.
 - All maths happens in pure functions in `src/lib/dashboard.js`. Components never compute stats inline.

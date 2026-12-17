@@ -13,3 +13,9 @@ export function formatHours(value) {
   const n = Number(value ?? 0)
   return `${Number.isInteger(n) ? n : n.toFixed(1)} h/week`
 }
+
+// Plain number for dashboards: whole numbers as-is, otherwise one decimal.
+export function formatNumber(value) {
+  const n = Number(value ?? 0)
+  return Number.isInteger(n) ? String(n) : n.toFixed(1)
+}
