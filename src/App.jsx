@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import { AuthProvider } from './lib/auth'
 import Login from './pages/Login'
 import MyUseCases from './pages/MyUseCases'
+import Review from './pages/Review'
 import Signup from './pages/Signup'
 import UseCaseForm from './pages/UseCaseForm'
 
@@ -19,6 +20,9 @@ export default function App() {
               <Route path="/" element={<MyUseCases />} />
               <Route path="/use-cases/new" element={<UseCaseForm />} />
               <Route path="/use-cases/:id/edit" element={<UseCaseForm />} />
+              <Route element={<ProtectedRoute managerOnly />}>
+                <Route path="/review" element={<Review />} />
+              </Route>
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
