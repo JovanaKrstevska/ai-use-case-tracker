@@ -1,7 +1,29 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import ProtectedRoute from './components/ProtectedRoute'
+import { AuthProvider } from './lib/auth'
+import Login from './pages/Login'
+import MyUseCases from './pages/MyUseCases'
+import Signup from './pages/Signup'
+import UseCaseForm from './pages/UseCaseForm'
+
 export default function App() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50">
-      <h1 className="text-2xl font-semibold text-slate-800">AI Use-Case Tracker</h1>
-    </main>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route path="/" element={<MyUseCases />} />
+              <Route path="/use-cases/new" element={<UseCaseForm />} />
+              <Route path="/use-cases/:id/edit" element={<UseCaseForm />} />
+            </Route>
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
