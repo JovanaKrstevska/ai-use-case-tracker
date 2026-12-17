@@ -37,12 +37,27 @@ src/
   App.jsx             router and layout
   index.css           Tailwind import
   lib/supabase.js     the single Supabase client: import it from here, never create another
-  components/         reusable UI (layout, footer, protected route, forms)
-  pages/              one file per route (Login, Signup, MyUseCases, Review, Dashboard)
+  lib/auth.jsx        AuthProvider + useAuth(): session, profile, isManager, signOut
+  lib/constants.js    AI_TOOLS, STATUSES, STATUS_STYLES, GITHUB_URL, DEMO_MANAGER
+  lib/ui.js           shared Tailwind class strings (inputClass, buttonClass…) and formatHours
+  components/         Layout (nav + footer), ProtectedRoute, AuthCard, Footer, StatusBadge
+  pages/              one file per route (see Routes)
 public/_redirects     SPA fallback for Netlify: /* /index.html 200
 supabase/migrations/  SQL for schema, triggers, RLS policies and seed data, numbered in order
 .claude/skills/       custom Claude Code skills for this project
 ```
+
+## Routes
+
+| Path | Page | Who |
+|---|---|---|
+| `/login`, `/signup` | Login, Signup | everyone |
+| `/` | MyUseCases: own use cases, newest first | logged in |
+| `/use-cases/new`, `/use-cases/:id/edit` | UseCaseForm (create + edit) | logged in, own rows only |
+| `/review` | Review | manager (planned) |
+| `/dashboard` | Dashboard | manager (planned) |
+
+Wrap logged-in routes in `<ProtectedRoute />`, manager routes in `<ProtectedRoute managerOnly />`.
 
 ## Database (Supabase)
 
@@ -53,6 +68,10 @@ Keep these table and column names exactly as they are.
 - **use_cases**: `id`, `user_id` → profiles, `title`, `problem`, `ai_tool` (`ChatGPT` | `Claude` | `Copilot` | `Gemini` | `Other`), `department_id` → departments, `hours_saved_per_week` numeric ≥ 0, `status` (`Idea` | `Testing` | `In use` | `Rejected`, default `Idea`), `manager_comment`, `created_at`, `updated_at`
 
 Roles: every sign-up is an `employee`. `manager` is set by hand in the Supabase dashboard only.
+
+Migrations are run by hand: paste the file into the Supabase SQL editor (role: postgres) and click Run. This project does **not** auto-grant new tables to the API roles, so every new table needs explicit `grant` statements (see `0002_grants.sql`), or the app gets "permission denied".
+
+Queries: pages that show "my" data must filter `.eq('user_id', user.id)` explicitly, because RLS lets managers read every row. Join names with PostgREST embeds, e.g. `select('*, departments(name), profiles(full_name)')`.
 
 ## Rules for Claude Code
 

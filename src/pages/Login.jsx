@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import AuthCard, { buttonClass, inputClass } from '../components/AuthCard'
+import AuthCard from '../components/AuthCard'
+import { buttonClass, inputClass } from '../lib/ui'
 import { useAuth } from '../lib/auth'
 import { DEMO_MANAGER } from '../lib/constants'
 import { supabase } from '../lib/supabase'
@@ -48,7 +49,7 @@ export default function Login() {
             onChange={(e) => setPassword(e.target.value)} className={inputClass} />
         </label>
         {error && <p className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-        <button type="submit" disabled={submitting} className={buttonClass}>
+        <button type="submit" disabled={submitting} className={`w-full ${buttonClass}`}>
           {submitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>

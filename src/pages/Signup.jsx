@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import AuthCard, { buttonClass, inputClass } from '../components/AuthCard'
+import AuthCard from '../components/AuthCard'
+import { buttonClass, inputClass } from '../lib/ui'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
 
@@ -79,7 +80,7 @@ export default function Signup() {
           <span className="mt-1 block text-xs text-slate-500">At least 6 characters.</span>
         </label>
         {error && <p className="rounded bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-        <button type="submit" disabled={submitting} className={buttonClass}>
+        <button type="submit" disabled={submitting} className={`w-full ${buttonClass}`}>
           {submitting ? 'Creating account…' : 'Sign up'}
         </button>
       </form>

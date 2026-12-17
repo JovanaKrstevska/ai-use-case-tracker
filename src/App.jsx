@@ -5,6 +5,7 @@ import { AuthProvider } from './lib/auth'
 import Login from './pages/Login'
 import MyUseCases from './pages/MyUseCases'
 import Signup from './pages/Signup'
+import UseCaseForm from './pages/UseCaseForm'
 
 export default function App() {
   return (
@@ -16,6 +17,8 @@ export default function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/" element={<MyUseCases />} />
+              <Route path="/use-cases/new" element={<UseCaseForm />} />
+              <Route path="/use-cases/:id/edit" element={<UseCaseForm />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
